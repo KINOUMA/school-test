@@ -1,0 +1,76 @@
+
+        body {
+            background-color: #45a049;
+            font-family: "メイリオ", sans-serif;
+            margin: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #ffee00;
+        }
+
+        h2 {
+            margin-top: 30px;
+            color: #000000;
+        }
+
+        #textaddbutton {
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #fff;
+            display: inline-block;
+            text-align: right;
+        }
+
+        #initialcost {
+            border-collapse: collapse;
+            margin-bottom: 15px;
+            
+        }
+
+        #initialcost th,
+        #initialcost td {
+            border: 1px solid #aaa;
+            padding: 8px 12px;
+            text-align: center;
+        }
+
+        #initialcost tr:first-child {
+            background-color: #e0e0e0;
+            font-weight: bold;
+        }
+
+        input[name="product"],
+        input[name="price"],
+        input[name="quantity"] {
+            width: 100px;
+            padding: 5px;
+            border: 1px solid #999;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 8px 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            border: 2px solid #333;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #total {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #222;
+        }
+   

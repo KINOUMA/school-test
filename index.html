@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>文化祭 会計ページ</title>
+    <link rel="stylesheet" href="ai.css">    
+</head>
+
+<body>
+
+    <h1>会計計算(文化祭)</h1>
+    <h2>初期費用</h2>
+    <div id="textaddbutton" style="border: 2px solid black;">
+
+        <table id="initialcost">
+            <tr>
+                <td>商品名</td>
+                <td>価格</td>
+                <td>数量</td>
+            </tr>
+            <tr>
+                <td><input type="text" name="product"></td>
+                <td><input type="number" name="price"></td>
+                <td><input type="number" name="quantity"></td>
+
+            </tr>
+
+        </table>
+
+
+        <button onclick="add_initialcost()">追加</button>
+    </div>
+    <br>
+    <button onclick="calculation_initialcost()">計算</button>
+    <h2 id="total"></h2>
+    <script>
+
+        function add_initialcost() {
+
+            const initialcost = document.getElementById("initialcost");
+
+            const rows = document.createElement("tr");
+
+            const productrow = document.createElement("td");
+            const product = document.createElement("input");
+            product.type = "text";
+            product.name = "product";
+            productrow.appendChild(product);
+            rows.appendChild(productrow);
+
+            const pricerow = document.createElement("td");
+            const price = document.createElement("input");
+            price.type = "number";
+            price.name = "price";
+            pricerow.appendChild(price);
+            rows.appendChild(pricerow);
+
+            const quantityrow = document.createElement("td");
+            const quantity = document.createElement("input");
+            quantity.type = "number";
+            quantity.name = "quantity";
+            quantityrow.appendChild(quantity);
+            rows.appendChild(quantityrow);
+
+            initialcost.appendChild(rows);
+        }
+        function calculation_initialcost() {
+            const price = document.querySelectorAll('input[name="price"]');
+            const quantity = document.querySelectorAll('input[name="quantity"]');
+
+            let total = 0;
+            let boo = true;
+            if (price.length == quantity.length) {
+                for (let i = 0; i != price.length; i++) {
+                    if (price[i].value >= 0 && quantity[i].value >= 0) {
+                        const price_total = parseInt(price[i].value) || 0;
+                        const quantity_total = parseInt(quantity[i].value) || 0;
+                        total += price_total * quantity_total;
+                    } else {
+                        boo = false;
+                        break;
+                    }
+                }
+            }else{
+                boo=false;
+            }
+            if (boo == true) {
+                document.getElementById("total").innerText = `合計金額 ${total} 円`;
+            } else {
+                document.getElementById("total").innerText = `正しい値を入力してください`;
+            }
+
+        }
+    </script>
+</body>
+
+</html>
